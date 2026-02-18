@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Following the Money — Where Europe's Defence Euros Actually Go</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --card: #111827;
+  --card-hover: #1a2332;
+  --border: #1e293b;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --accent-blue: #3b82f6;
+  --accent-red: #ef4444;
+  --accent-green: #22c55e;
+  --accent-amber: #f59e0b;
+  --accent-purple: #a855f7;
+  --eu-blue: #003399;
+  --us-red: #b91c1c;
+  --kr-teal: #0d9488;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+/* NAV */
+nav { background: rgba(17,24,39,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); position: sticky; top:0; z-index: 100; }
+nav .container { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; }
+nav h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+nav h1 span { color: var(--accent-blue); }
+.nav-links { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.nav-links a { color: var(--text-muted); text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 6px; transition: all 0.2s; cursor: pointer; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(59,130,246,0.15); }
+.nav-divider { width: 1px; height: 16px; background: var(--border); margin: 0 4px; }
+
+/* HERO */
+.hero { padding: 64px 0 48px; text-align: center; border-bottom: 1px solid var(--border); }
+.hero h2 { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; }
+.hero h2 .highlight { background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero p { font-size: 18px; color: var(--text-muted); max-width: 700px; margin: 0 auto 24px; }
+.hero .meta { font-size: 13px; color: var(--text-dim); }
+
+/* KEY TAKEAWAY BANNER */
+.takeaway { background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(168,85,247,0.06)); border: 1px solid rgba(59,130,246,0.2); border-radius: 10px; padding: 16px 20px; margin-bottom: 28px; display: flex; align-items: flex-start; gap: 12px; }
+.takeaway-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.takeaway-text { font-size: 15px; font-weight: 500; line-height: 1.5; }
+.takeaway-text strong { color: var(--accent-blue); }
+
+/* VERDICT CARDS */
+.verdict-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 32px 0; }
+.verdict-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; transition: transform 0.2s, border-color 0.2s; }
+.verdict-card:hover { transform: translateY(-2px); border-color: var(--accent-blue); }
+.verdict-card .metric-name { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 8px; }
+.verdict-card .metric-value { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+.verdict-card .metric-direction { font-size: 14px; font-weight: 600; }
+.verdict-card .metric-verdict { font-size: 12px; color: var(--text-muted); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.up { color: var(--accent-green); }
+.down { color: var(--accent-red); }
+.amber { color: var(--accent-amber); }
+
+/* SECTIONS */
+section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+section:last-child { border-bottom: none; }
+.section-header { margin-bottom: 32px; }
+.section-header h3 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.section-header p { color: var(--text-muted); font-size: 15px; max-width: 700px; }
+.section-number { color: var(--accent-blue); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+
+/* TABLES */
+.table-wrapper { overflow-x: auto; margin: 24px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead { background: rgba(59,130,246,0.08); }
+th { padding: 12px 16px; text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+tr:hover { background: rgba(255,255,255,0.02); }
+tr:last-child td { border-bottom: none; }
+.flag { font-size: 18px; margin-right: 6px; }
+
+/* BADGE */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.badge-high { background: rgba(34,197,94,0.15); color: var(--accent-green); }
+.badge-medium { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+.badge-low { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+.badge-eu { background: rgba(0,51,153,0.2); color: #6b9fff; }
+.badge-us { background: rgba(185,28,28,0.2); color: #fca5a5; }
+
+/* TWO EUROPE SPLIT */
+.split-grid { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 0; margin: 24px 0; }
+.split-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+.split-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+.split-card.europe-a { border-color: var(--eu-blue); }
+.split-card.europe-b { border-color: var(--us-red); }
+.split-card.europe-a h4 { color: #6b9fff; }
+.split-card.europe-b h4 { color: #fca5a5; }
+.split-vs { display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: var(--text-dim); }
+.split-stat { margin-bottom: 12px; }
+.split-stat .label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+.split-stat .value { font-size: 22px; font-weight: 700; }
+.country-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.country-chip { background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 6px; font-size: 13px; }
+
+/* TIMELINE */
+.timeline { position: relative; margin: 32px 0; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.timeline-item { position: relative; margin-bottom: 32px; }
+.timeline-dot { position: absolute; left: -26px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent-blue); background: var(--bg); }
+.timeline-item .date { font-size: 13px; color: var(--accent-blue); font-weight: 600; margin-bottom: 4px; }
+.timeline-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.timeline-item p { font-size: 14px; color: var(--text-muted); }
+.timeline-item .impact { margin-top: 8px; font-size: 13px; padding: 8px 12px; background: rgba(59,130,246,0.08); border-radius: 8px; border-left: 3px solid var(--accent-blue); }
+
+/* COMPARE BAR */
+.compare-bar-wrapper { margin: 8px 0; }
+.compare-bar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.compare-bar-track { height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; display: flex; }
+.compare-bar-fill { height: 100%; transition: width 0.8s ease; }
+
+/* F-35 MAP */
+.f35-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 24px 0; }
+.f35-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; transition: border-color 0.2s; }
+.f35-card:hover { border-color: var(--us-red); }
+.f35-card .country { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.f35-card .detail { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+.f35-card .impact-bar { margin-top: 8px; }
+
+/* FOOTER */
+footer { padding: 48px 0; text-align: center; color: var(--text-dim); font-size: 13px; border-top: 1px solid var(--border); }
+footer a { color: var(--accent-blue); text-decoration: none; }
+
+/* FORTRESS QUOTE */
+.fortress-quote { max-width: 800px; margin: 48px auto; padding: 32px; background: linear-gradient(135deg, rgba(59,130,246,0.06), rgba(168,85,247,0.04)); border: 1px solid rgba(59,130,246,0.15); border-radius: 16px; text-align: center; }
+.fortress-quote p { font-size: 16px; font-style: italic; color: var(--text-muted); line-height: 1.8; }
+.fortress-quote .attribution { margin-top: 16px; font-size: 12px; color: var(--text-dim); font-style: normal; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* METHODOLOGY PAGE */
+.method-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+.method-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--accent-blue); }
+.method-card .subtitle { font-size: 15px; font-style: italic; color: var(--text-muted); margin-bottom: 16px; }
+.method-card .formula { font-family: 'Courier New', monospace; background: rgba(59,130,246,0.08); padding: 12px 16px; border-radius: 8px; margin: 16px 0; font-size: 15px; text-align: center; }
+.method-card .scale { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+.method-card .scale-item { padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+.method-card .example { background: rgba(255,255,255,0.03); padding: 16px; border-radius: 8px; margin: 16px 0; font-size: 14px; border-left: 3px solid var(--accent-amber); }
+.method-card .example strong { color: var(--accent-amber); }
+.method-card .plain-english { background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.15); padding: 16px; border-radius: 8px; margin: 16px 0; font-size: 14px; }
+.method-card .plain-english strong { color: var(--accent-green); }
+.method-card .watch-for { background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.15); padding: 16px; border-radius: 8px; margin: 16px 0; font-size: 14px; }
+.method-card .watch-for strong { color: var(--accent-red); }
+.method-card .analogy { background: rgba(168,85,247,0.06); border: 1px solid rgba(168,85,247,0.15); padding: 16px; border-radius: 8px; margin: 16px 0; font-size: 14px; }
+.method-card .analogy strong { color: var(--accent-purple); }
+.method-card p { margin-bottom: 8px; }
+.method-card p:last-child { margin-bottom: 0; }
+
+/* QUICK GUIDE */
+.quick-guide { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 24px 0 40px; }
+.qg-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
+.qg-card .qg-icon { font-size: 24px; margin-bottom: 8px; }
+.qg-card .qg-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--accent-blue); }
+.qg-card .qg-question { font-size: 12px; color: var(--text-muted); font-style: italic; margin-bottom: 8px; }
+.qg-card .qg-short { font-size: 11px; color: var(--text-dim); line-height: 1.4; }
+
+/* TAB NAVIGATION */
+.page { display: none; }
+.page.active { display: block; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .verdict-grid { grid-template-columns: repeat(2, 1fr); }
+  .quick-guide { grid-template-columns: repeat(2, 1fr); }
+  .split-grid { grid-template-columns: 1fr; }
+  .split-vs { padding: 12px 0; }
+  .hero h2 { font-size: 28px; }
+  .f35-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .verdict-grid { grid-template-columns: 1fr; }
+  .quick-guide { grid-template-columns: 1fr; }
+  .nav-links .section-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <h1><span>Following</span> the Money</h1>
+    <div class="nav-links">
+      <a onclick="showPage('dashboard')" class="active" id="nav-dashboard">Dashboard</a>
+      <a onclick="showPage('methodology')" id="nav-methodology">How to Read This</a>
+      <span class="nav-divider"></span>
+      <span class="section-links">
+        <a onclick="showPage('dashboard'); setTimeout(()=>document.getElementById('sec-verdict').scrollIntoView({behavior:'smooth'}),100)" style="font-size:12px; padding:4px 8px;">Verdict</a>
+        <a onclick="showPage('dashboard'); setTimeout(()=>document.getElementById('sec-scorecard').scrollIntoView({behavior:'smooth'}),100)" style="font-size:12px; padding:4px 8px;">Scorecard</a>
+        <a onclick="showPage('dashboard'); setTimeout(()=>document.getElementById('sec-split').scrollIntoView({behavior:'smooth'}),100)" style="font-size:12px; padding:4px 8px;">Two Europes</a>
+        <a onclick="showPage('dashboard'); setTimeout(()=>document.getElementById('sec-f35').scrollIntoView({behavior:'smooth'}),100)" style="font-size:12px; padding:4px 8px;">F-35</a>
+        <a onclick="showPage('dashboard'); setTimeout(()=>document.getElementById('sec-timeline').scrollIntoView({behavior:'smooth'}),100)" style="font-size:12px; padding:4px 8px;">Timeline</a>
+        <a onclick="showPage('dashboard'); setTimeout(()=>document.getElementById('sec-industry').scrollIntoView({behavior:'smooth'}),100)" style="font-size:12px; padding:4px 8px;">Industry</a>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== DASHBOARD PAGE ====== -->
+<div id="page-dashboard" class="page active">
+
+<div class="hero">
+  <div class="container">
+    <h2>Following Europe's <span class="highlight">Defence Money</span></h2>
+    <p>Tracking defence procurement flows across all 27 EU member states. Five metrics. One question: Is Europe building strategic autonomy, or buying American?</p>
+    <div class="meta">Alexander Olivier von Stauffenberg | February 2026 | Work in Progress</div>
+  </div>
+</div>
+
+<!-- VERDICT -->
+<section id="sec-verdict">
+  <div class="container">
+    <div class="section-number">Section 1</div>
+    <div class="section-header">
+      <h3>The Five-Metric Verdict</h3>
+      <p>EU defence spending rose ~60% from 2020 to 2025. Is the money flowing toward European industry?</p>
+    </div>
+    <div class="takeaway">
+      <span class="takeaway-icon">&#x26A0;&#xFE0F;</span>
+      <span class="takeaway-text">Europe is diversifying its suppliers, but it is diversifying <strong>away from itself</strong>. More suppliers, less European. The first two metrics say "opening up." The last three say "opening up to non-EU sources."</span>
+    </div>
+    <div class="verdict-grid">
+      <div class="verdict-card">
+        <div class="metric-name">Hedging Index (H)</div>
+        <div class="metric-value up">0.57</div>
+        <div class="metric-direction up">Rising &#8593;</div>
+        <div class="metric-verdict">Europe is diversifying suppliers</div>
+      </div>
+      <div class="verdict-card">
+        <div class="metric-name">Hedging Velocity (HV)</div>
+        <div class="metric-value up">+0.010</div>
+        <div class="metric-direction up">/yr &#8593;</div>
+        <div class="metric-verdict">Diversification is accelerating</div>
+      </div>
+      <div class="verdict-card">
+        <div class="metric-name">EU-Origin Share</div>
+        <div class="metric-value down">55-58%</div>
+        <div class="metric-direction down">Declining &#8595;</div>
+        <div class="metric-verdict">EU industry losing its home market</div>
+      </div>
+      <div class="verdict-card">
+        <div class="metric-name">EU-Origin Velocity (EV)</div>
+        <div class="metric-value down">&minus;0.005</div>
+        <div class="metric-direction down">/yr &#8595;</div>
+        <div class="metric-verdict">EU share shrinking 0.5pp/year</div>
+      </div>
+      <div class="verdict-card">
+        <div class="metric-name">Divergence (D<sub>EU</sub>)</div>
+        <div class="metric-value down">0.26</div>
+        <div class="metric-direction down">Rising &#8593;</div>
+        <div class="metric-verdict">Member states pulling apart</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EU-27 SCORECARD -->
+<section id="sec-scorecard">
+  <div class="container">
+    <div class="section-number">Section 2</div>
+    <div class="section-header">
+      <h3>The EU-27 Scorecard</h3>
+      <p>Every EU member state ranked by EU-Origin Share. Click column headers to sort. Colour bars show the EU vs US procurement split at a glance.</p>
+    </div>
+    <div class="takeaway">
+      <span class="takeaway-icon">&#x1F4CA;</span>
+      <span class="takeaway-text">France keeps <strong>93 cents</strong> of every defence euro in Europe. Poland keeps <strong>15 cents</strong>. Same political union, opposite procurement architectures.</span>
+    </div>
+    <div class="table-wrapper">
+      <table id="scorecard">
+        <thead>
+          <tr>
+            <th onclick="sortTable(0)" style="cursor:pointer"># &#8597;</th>
+            <th onclick="sortTable(1)" style="cursor:pointer">Country &#8597;</th>
+            <th onclick="sortTable(2)" style="cursor:pointer">EU_strict &#8597;</th>
+            <th>EU vs US</th>
+            <th onclick="sortTable(4)" style="cursor:pointer">US Share &#8597;</th>
+            <th onclick="sortTable(5)" style="cursor:pointer">H &#8597;</th>
+            <th onclick="sortTable(6)" style="cursor:pointer">EV /yr &#8597;</th>
+            <th>Confidence</th>
+            <th>Bloc</th>
+          </tr>
+        </thead>
+        <tbody id="scorecard-body">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TWO EUROPES -->
+<section id="sec-split">
+  <div class="container">
+    <div class="section-number">Section 3</div>
+    <div class="section-header">
+      <h3>Two Europes: The Fragmentation Map</h3>
+      <p>The EU-27 is not one defence market. It is two. The gap between them is 32 percentage points and widening.</p>
+    </div>
+    <div class="takeaway">
+      <span class="takeaway-icon">&#x1F6A8;</span>
+      <span class="takeaway-text">Europe A buys European. Europe B buys American. They share a parliament and a currency, but they are building <strong>two different armies</strong> from two different industrial bases.</span>
+    </div>
+    <div class="split-grid">
+      <div class="split-card europe-a">
+        <h4>&#x1F1EA;&#x1F1FA; Europe A &mdash; EU-Origin Core</h4>
+        <div class="split-stat"><div class="label">Average EU_strict</div><div class="value" style="color:#6b9fff">~65%</div></div>
+        <div class="split-stat"><div class="label">EU-Origin Velocity</div><div class="value up">Positive &#8593;</div></div>
+        <div class="split-stat"><div class="label">Primary non-EU supplier</div><div class="value" style="font-size:16px">Israel (~5-8%)</div></div>
+        <div class="split-stat"><div class="label">F-35 operators</div><div class="value" style="font-size:16px">1 (Italy, legacy)</div></div>
+        <div class="split-stat"><div class="label">Procurement driver</div><div class="value" style="font-size:14px; color:var(--text-muted)">Domestic industry + bilateral EU deals</div></div>
+        <div class="country-list">
+          <span class="country-chip">&#x1F1EB;&#x1F1F7; France</span>
+          <span class="country-chip">&#x1F1EE;&#x1F1F9; Italy</span>
+          <span class="country-chip">&#x1F1EA;&#x1F1F8; Spain</span>
+          <span class="country-chip">&#x1F1EC;&#x1F1F7; Greece</span>
+          <span class="country-chip">&#x1F1ED;&#x1F1F7; Croatia</span>
+          <span class="country-chip">&#x1F1ED;&#x1F1FA; Hungary</span>
+          <span class="country-chip">&#x1F1E6;&#x1F1F9; Austria</span>
+          <span class="country-chip">&#x1F1F5;&#x1F1F9; Portugal</span>
+          <span class="country-chip">&#x1F1F8;&#x1F1EE; Slovenia</span>
+        </div>
+      </div>
+      <div class="split-vs">VS</div>
+      <div class="split-card europe-b">
+        <h4>&#x1F1FA;&#x1F1F8; Europe B &mdash; Atlantic Shield</h4>
+        <div class="split-stat"><div class="label">Average EU_strict</div><div class="value" style="color:#fca5a5">~33%</div></div>
+        <div class="split-stat"><div class="label">EU-Origin Velocity</div><div class="value down">Negative &#8595;</div></div>
+        <div class="split-stat"><div class="label">Primary non-EU supplier</div><div class="value" style="font-size:16px">United States (~35-45%)</div></div>
+        <div class="split-stat"><div class="label">F-35 operators</div><div class="value" style="font-size:16px">7+ countries</div></div>
+        <div class="split-stat"><div class="label">Procurement driver</div><div class="value" style="font-size:14px; color:var(--text-muted)">Speed, interoperability, threat proximity</div></div>
+        <div class="country-list">
+          <span class="country-chip">&#x1F1F5;&#x1F1F1; Poland</span>
+          <span class="country-chip">&#x1F1F7;&#x1F1F4; Romania</span>
+          <span class="country-chip">&#x1F1E7;&#x1F1EC; Bulgaria</span>
+          <span class="country-chip">&#x1F1EB;&#x1F1EE; Finland</span>
+          <span class="country-chip">&#x1F1E9;&#x1F1F0; Denmark</span>
+          <span class="country-chip">&#x1F1F3;&#x1F1F1; Netherlands</span>
+          <span class="country-chip">&#x1F1E7;&#x1F1EA; Belgium</span>
+          <span class="country-chip">&#x1F1E8;&#x1F1FF; Czech Rep.</span>
+          <span class="country-chip">&#x1F1EA;&#x1F1EA; Estonia</span>
+          <span class="country-chip">&#x1F1F1;&#x1F1FB; Latvia</span>
+          <span class="country-chip">&#x1F1F1;&#x1F1F9; Lithuania</span>
+          <span class="country-chip">&#x1F1F8;&#x1F1F0; Slovakia</span>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center; color: var(--text-muted); font-size: 14px; padding: 16px 0; font-style: italic;">Gap: <strong style="color:var(--accent-red)">32 percentage points</strong> between the two blocs, and <strong style="color:var(--accent-red)">78pp</strong> between France (93%) and Poland (15%). Widening since 2020.</p>
+  </div>
+</section>
+
+<!-- F-35 LOCK-IN -->
+<section id="sec-f35">
+  <div class="container">
+    <div class="section-number">Section 4</div>
+    <div class="section-header">
+      <h3>The F-35 Effect: 40-Year Lock-In</h3>
+      <p>11 EU countries committed ~&euro;55-65bn to a single US platform. Each commitment locks in US dependency for a generation.</p>
+    </div>
+    <div class="takeaway">
+      <span class="takeaway-icon">&#x1F512;</span>
+      <span class="takeaway-text">The F-35 is not just an aircraft. It is a <strong>40-year ecosystem</strong>: engines (Pratt & Whitney), logistics (ODIN), software updates (Lockheed), and ammunition (US-controlled). Once you buy in, there is no European alternative for a generation.</span>
+    </div>
+    <div class="f35-grid" id="f35-grid"></div>
+    <p style="text-align:center; color: var(--text-muted); font-size: 13px; margin-top: 16px;">Lock-in period = delivery year + 40 years (standard fighter lifecycle). No European 5th-gen alternative exists. FCAS/SCAF will not fly before mid-2030s at the earliest.</p>
+  </div>
+</section>
+
+<!-- GEOPOLITICAL TIMELINE -->
+<section id="sec-timeline">
+  <div class="container">
+    <div class="section-number">Section 5</div>
+    <div class="section-header">
+      <h3>The Geopolitical Timeline</h3>
+      <p>Different shocks produce different procurement responses. Threat shocks raise volume. Patron reliability shocks change direction.</p>
+    </div>
+    <div class="takeaway">
+      <span class="takeaway-icon">&#x1F4A1;</span>
+      <span class="takeaway-text"><strong>The Two-Shock Theory:</strong> When Russia invades Ukraine, every country spends more &mdash; but buys from whoever has stock (the US). When your own protector threatens an ally's sovereignty, countries start asking: should we build our own?</span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- INDUSTRY SCOREBOARD -->
+<section id="sec-industry">
+  <div class="container">
+    <div class="section-number">Section 6</div>
+    <div class="section-header">
+      <h3>Industry Scoreboard: Who Is Winning?</h3>
+      <p>EU companies grow in revenue. US companies grow in lock-in. The paradox: Europe's defence industry thrives while losing its home market.</p>
+    </div>
+    <div class="takeaway">
+      <span class="takeaway-icon">&#x1F3ED;</span>
+      <span class="takeaway-text">Rheinmetall's revenue is up <strong>58%</strong>. But Lockheed Martin's F-35 commitments lock in <strong>&euro;55-65bn</strong> of European spending for 40 years. EU companies win quarterly earnings. US companies win generational contracts.</span>
+    </div>
+    <h4 style="color:#6b9fff; margin-bottom:16px; font-size:16px;">&#x1F1EA;&#x1F1FA; European Companies</h4>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Company</th><th>Origin</th><th>Revenue ~2024</th><th>Growth</th><th>EU Market</th><th>Key Platforms</th></tr></thead>
+        <tbody>
+          <tr><td>Rheinmetall</td><td>&#x1F1E9;&#x1F1EA; Germany</td><td>&euro;9bn+</td><td class="up">+58%</td><td><span class="badge badge-high">Growing</span></td><td>Leopard 2, Puma, Lynx, IRIS-T</td></tr>
+          <tr><td>Leonardo</td><td>&#x1F1EE;&#x1F1F9; Italy</td><td>&euro;15-16bn</td><td class="up">+10-13%</td><td><span class="badge badge-medium">Stable</span></td><td>Eurofighter, helicopters</td></tr>
+          <tr><td>Thales</td><td>&#x1F1EB;&#x1F1F7; France</td><td>&euro;18-19bn</td><td class="up">+11-17%</td><td><span class="badge badge-medium">Stable</span></td><td>Radar, electronics, naval</td></tr>
+          <tr><td>Dassault</td><td>&#x1F1EB;&#x1F1F7; France</td><td>&euro;6-7bn</td><td class="amber">Backlog strong</td><td><span class="badge badge-high">Growing</span></td><td>Rafale F4, FCAS/SCAF</td></tr>
+          <tr><td>Saab</td><td>&#x1F1F8;&#x1F1EA; Sweden</td><td>&euro;4.5bn+</td><td class="up">+25%</td><td><span class="badge badge-high">Growing</span></td><td>Gripen E, Carl-Gustaf</td></tr>
+          <tr><td>MBDA</td><td>&#x1F1EB;&#x1F1F7;/&#x1F1EC;&#x1F1E7;/&#x1F1EE;&#x1F1F9;</td><td>&euro;5bn+</td><td class="up">+25%</td><td><span class="badge badge-high">Growing</span></td><td>Aster, SCALP, Meteor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 style="color:#fca5a5; margin: 24px 0 16px; font-size:16px;">&#x1F1FA;&#x1F1F8; US Companies in the EU Market</h4>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Company</th><th>EU Revenue</th><th>Key EU Platforms</th><th>Lock-In Factor</th></tr></thead>
+        <tbody>
+          <tr><td>Lockheed Martin</td><td><span class="badge badge-low">Rising sharply</span></td><td>F-35, HIMARS, PAC-3</td><td>F-35 ecosystem (40yr)</td></tr>
+          <tr><td>Boeing</td><td><span class="badge badge-low">Rising</span></td><td>CH-47F Chinook, P-8A</td><td>Rotorcraft dominance</td></tr>
+          <tr><td>Raytheon/RTX</td><td><span class="badge badge-low">Rising</span></td><td>Patriot, AMRAAM, Stinger</td><td>Air defence monopoly</td></tr>
+          <tr><td>GDLS</td><td><span class="badge badge-medium">Stable</span></td><td>M1A2 Abrams (Poland)</td><td>Heavy armour niche</td></tr>
+          <tr><td>Northrop Grumman</td><td><span class="badge badge-low">Rising</span></td><td>Global Hawk, EW systems</td><td>ISR systems</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FORTRESS QUOTE -->
+<div class="container">
+  <div class="fortress-quote">
+    <p>Europe is building a fortress. The blueprints are European. The money is European. But the locks on the doors are increasingly stamped "Made in America" &mdash; and the keys are held in Washington. The question is whether Europe notices before the doors are shut.</p>
+    <div class="attribution">&mdash; Following the Money, 2026</div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <p><strong>Following the Money</strong> &mdash; Defence Procurement Hedging, Velocity, and Convergence Across the EU-27 (2020&ndash;2025)</p>
+    <p style="margin-top:8px;">Data: SIPRI TIV | DSCA | EDA | NATO | Company Annual Reports | &copy; 2026 Alexander Olivier von Stauffenberg</p>
+  </div>
+</footer>
+
+</div><!-- /dashboard -->
+
+<!-- ====== METHODOLOGY PAGE ====== -->
+<div id="page-methodology" class="page">
+
+<div class="hero" style="padding: 48px 0 32px;">
+  <div class="container">
+    <h2>How to <span class="highlight">Read This Dashboard</span></h2>
+    <p>A plain-English guide to the five metrics, what they measure, and why they matter for anyone following European defence policy.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+
+    <!-- QUICK GUIDE -->
+    <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 16px;">&#x26A1; The Five Metrics at a Glance</h3>
+    <div class="quick-guide">
+      <div class="qg-card">
+        <div class="qg-icon">&#x1F4D0;</div>
+        <div class="qg-name">H &mdash; Hedging Index</div>
+        <div class="qg-question">How many suppliers?</div>
+        <div class="qg-short">0 = one supplier<br>1 = perfectly spread</div>
+      </div>
+      <div class="qg-card">
+        <div class="qg-icon">&#x23F1;&#xFE0F;</div>
+        <div class="qg-name">HV &mdash; Hedging Velocity</div>
+        <div class="qg-question">Getting more or less diverse?</div>
+        <div class="qg-short">Positive = opening up<br>Negative = concentrating</div>
+      </div>
+      <div class="qg-card">
+        <div class="qg-icon">&#x1F1EA;&#x1F1FA;</div>
+        <div class="qg-name">EU_strict</div>
+        <div class="qg-question">How much stays in Europe?</div>
+        <div class="qg-short">High = buying European<br>Low = buying outside</div>
+      </div>
+      <div class="qg-card">
+        <div class="qg-icon">&#x1F4C8;</div>
+        <div class="qg-name">EV &mdash; EU Velocity</div>
+        <div class="qg-question">Is the EU share growing?</div>
+        <div class="qg-short">Positive = EU gaining<br>Negative = EU losing</div>
+      </div>
+      <div class="qg-card">
+        <div class="qg-icon">&#x1F30D;</div>
+        <div class="qg-name">D<sub>EU</sub> &mdash; Divergence</div>
+        <div class="qg-question">Is Europe moving together?</div>
+        <div class="qg-short">Low = cohesive market<br>High = fragmented</div>
+      </div>
+    </div>
+
+    <!-- SIPRI TIV -->
+    <div class="method-card">
+      <h4>&#x1F4CA; What is SIPRI TIV?</h4>
+      <div class="subtitle">The ruler we use to measure every arms transfer in this dashboard</div>
+
+      <p>Every percentage in this dashboard comes from the <strong>Stockholm International Peace Research Institute (SIPRI)</strong>, the world's most cited source on arms transfers. SIPRI doesn't measure money &mdash; it measures <strong>military capability transferred</strong>, using a unit called the <strong>Trend Indicator Value (TIV)</strong>.</p>
+
+      <div class="analogy">
+        <strong>&#x1F3E0; Analogy &mdash; The House vs The Price:</strong> Imagine comparing houses across countries. Using sale prices would be misleading: $500,000 buys a mansion in one place and a studio in another. So instead, you compare square metres. TIV does the same for weapons: it measures what was delivered (capabilities), not what was paid (dollars).
+      </div>
+
+      <div class="example">
+        <strong>&#x1F1F5;&#x1F1F1; Example &mdash; Poland's Apache Helicopters:</strong> Poland buys 96 Apache helicopters for $12 billion. SIPRI doesn't record $12bn. It records a TIV based on "96 attack helicopters with X capabilities." The TIV is lower than $12bn because it strips out services, training, and profit margins. But the <em>proportion</em> &mdash; "42% of Poland's imports came from the US" &mdash; is reliable and comparable across all 27 countries.
+      </div>
+
+      <div class="plain-english">
+        <strong>&#x2705; What this means for you:</strong> When we say "France's EU-Origin Share is 93%," we mean 93% of the <em>military capability</em> France acquired came from EU sources. It's the academic gold standard &mdash; used in virtually every published study of international arms flows. Publicly available, free, and independently verifiable.
+      </div>
+
+      <div class="watch-for">
+        <strong>&#x26A0;&#xFE0F; Important limitation:</strong> TIV proportions are robust, but absolute TIV values are <em>not</em> budgets. You can't say "Poland spent TIV 500 on American systems." You <em>can</em> say "42% of Poland's capability imports were American." Directions and shares are reliable. Dollar equivalents are not.
+      </div>
+    </div>
+
+    <!-- HEDGING INDEX -->
+    <div class="method-card">
+      <h4>&#x1F4D0; Hedging Index (H)</h4>
+      <div class="subtitle">How diversified are a country's defence suppliers?</div>
+
+      <div class="formula">H = 1 &minus; &Sigma;(s<sub>i</sub>)&sup2;</div>
+
+      <p>Based on the <strong>Herfindahl-Hirschman Index (HHI)</strong>, a tool economists use to measure market concentration (originally for antitrust cases). We adapted it for defence procurement. Each s<sub>i</sub> is the share of total procurement from supplier category i (domestic, other EU, US, Korea, etc.).</p>
+
+      <div class="analogy">
+        <strong>&#x1F6D2; Analogy &mdash; The Grocery Basket:</strong> Imagine your weekly shop. If you buy everything from one supermarket, your "hedging" is zero &mdash; if that shop closes, you're stuck. If you spread across four shops, you're hedged. H measures the same thing for a country's defence shopping basket: how dependent are you on any single source?
+      </div>
+
+      <div class="scale">
+        <span class="scale-item" style="background:rgba(239,68,68,0.2); color:#fca5a5;">0.00&ndash;0.20 Concentrated</span>
+        <span class="scale-item" style="background:rgba(245,158,11,0.2); color:#fbbf24;">0.20&ndash;0.45 Dominant supplier</span>
+        <span class="scale-item" style="background:rgba(34,197,94,0.15); color:#86efac;">0.45&ndash;0.60 Moderate</span>
+        <span class="scale-item" style="background:rgba(59,130,246,0.2); color:#93c5fd;">0.60&ndash;0.75 Highly diversified</span>
+      </div>
+
+      <div class="example">
+        <strong>&#x1F1EB;&#x1F1F7; France H = 0.22</strong> &mdash; buys almost everything from itself. Concentrated, but by design: France has a full-spectrum domestic defence industry (Dassault, Thales, Naval Group, MBDA). Low H here doesn't mean vulnerability. It means self-sufficiency.<br><br>
+        <strong>&#x1F1F5;&#x1F1F1; Poland H = 0.64</strong> &mdash; buys from the US, Korea, UK, and EU. Highly diversified. But diversified <em>away from Europe</em>, not within it. High H doesn't automatically mean good for European autonomy.<br><br>
+        <strong>&#x1F1EA;&#x1F1EA; Estonia H = 0.69</strong> &mdash; the highest in the sample. As a small country without domestic production, Estonia must buy from everyone. Its diversity is structural, not strategic.
+      </div>
+
+      <div class="plain-english">
+        <strong>&#x2705; What to look for:</strong> H tells you the <em>shape</em> of the portfolio. A high H means many suppliers. A low H means one dominant supplier. But H alone doesn't tell you <em>who</em> those suppliers are &mdash; for that, you need EU_strict. The two metrics work as a pair.
+      </div>
+    </div>
+
+    <!-- HEDGING VELOCITY -->
+    <div class="method-card">
+      <h4>&#x23F1;&#xFE0F; Hedging Velocity (HV)</h4>
+      <div class="subtitle">How fast is that diversification changing?</div>
+
+      <div class="formula">HV = (H<sub>2025</sub> &minus; H<sub>2020</sub>) / 5</div>
+
+      <p>H is a snapshot. HV is the film. It tells you not where a country <em>is</em>, but how fast it's <em>moving</em>. Positive HV means the country is adding new supplier relationships. Negative HV means it's concentrating into fewer sources.</p>
+
+      <div class="analogy">
+        <strong>&#x1F697; Analogy &mdash; Speed vs Position:</strong> H is the odometer (where you are). HV is the speedometer (how fast you're going). A country at H = 0.30 with HV = +0.020 is less concentrated than it was and moving toward more diversity. A country at H = 0.60 with HV = &minus;0.012 is diverse today but becoming less so.
+      </div>
+
+      <div class="example">
+        <strong>&#x1F1F5;&#x1F1F1; Poland HV = +0.031/yr</strong> &mdash; fastest diversifier in the EU-27. Poland went from near-total dependence on legacy Soviet/domestic equipment to buying from the US, Korea, UK, and EU simultaneously. The diversification is real. The direction of that diversification (away from Europe) is the concern.<br><br>
+        <strong>&#x1F1EB;&#x1F1EE; Finland HV = &minus;0.012/yr</strong> &mdash; the only country in the sample that is <em>concentrating</em>. Why? Because 64 F-35s at &euro;9.4bn collapsed supplier diversity. One massive order to one country (the US) overrode decades of balanced procurement.
+      </div>
+
+      <div class="watch-for">
+        <strong>&#x26A0;&#xFE0F; Watch for:</strong> Countries with high HV may look like they're diversifying wisely, but check <em>where</em> the new suppliers are. Poland's HV is the highest in Europe, but its new suppliers are in Washington and Seoul, not Paris and Berlin.
+      </div>
+    </div>
+
+    <!-- EU-ORIGIN SHARE -->
+    <div class="method-card">
+      <h4>&#x1F1EA;&#x1F1FA; EU-Origin Share (EU_strict)</h4>
+      <div class="subtitle">What proportion of procurement stays within European industry?</div>
+
+      <div class="formula">EU_strict = (Domestic + Other EU-27) / Total procurement</div>
+
+      <p>This is the <strong>direction</strong> metric. H tells you the <em>shape</em> of the portfolio. EU_strict tells you the <em>colour</em>. A country can be highly diversified (high H) while sending most of its money outside Europe (low EU_strict). Poland does exactly this.</p>
+
+      <p><strong>"Domestic"</strong> means equipment made in the country itself. <strong>"Other EU-27"</strong> means equipment made in another EU member state. Together, they form the "European" share. Everything else &mdash; US, Korea, Israel, UK (post-Brexit) &mdash; counts as non-EU.</p>
+
+      <div class="example">
+        <strong>&#x1F1EB;&#x1F1F7; France EU_strict = ~93%</strong> &mdash; The European champion. Rafale fighters, Leclerc tanks, FREMM frigates, Aster missiles. France has a deliberate industrial policy of keeping defence procurement domestic. Almost every euro stays in Europe (mostly in France itself).<br><br>
+        <strong>&#x1F1F5;&#x1F1F1; Poland EU_strict = ~15%</strong> &mdash; The opposite extreme. 85% of Poland's procurement goes outside Europe: F-35s, M1 Abrams, K2 tanks, Apache helicopters, HIMARS. Poland faces the most immediate Russian threat and made a strategic choice: speed and proven US/Korean systems over European alternatives that couldn't deliver in time.<br><br>
+        <strong>&#x1F1EC;&#x1F1F7; Greece EU_strict = ~56%</strong> &mdash; The most interesting case. In 2020, Greece was heavily US-dependent. Then France showed up with warships during the Turkish crisis. Greece signed &euro;6-7bn in French contracts. EU_strict surged from ~18% to ~56% in five years. Proof that geopolitics can redirect money flows.
+      </div>
+
+      <div class="plain-english">
+        <strong>&#x2705; What this means for policy-makers:</strong> EU_strict answers the strategic autonomy question directly. If Europe wants to be able to defend itself without relying on US supply chains, this number needs to be high &mdash; and rising. Currently, the EU-27 average is 55-58% and <em>falling</em>.
+      </div>
+
+      <p style="margin-top:12px; color:var(--text-muted);"><strong>EU_allied</strong> is the broader version: it adds UK, Norway, and Switzerland to the "European" count. We report both because post-Brexit, companies like BAE Systems and MBDA's UK operations are industrially European but legally non-EU. Neither version includes the US.</p>
+    </div>
+
+    <!-- EU-ORIGIN VELOCITY -->
+    <div class="method-card">
+      <h4>&#x1F4C8; EU-Origin Velocity (EV)</h4>
+      <div class="subtitle">Is EU industry gaining or losing its home market?</div>
+
+      <div class="formula">EV = (EU_strict<sub>2025</sub> &minus; EU_strict<sub>2020</sub>) / 5</div>
+
+      <p>The <strong>lie detector</strong>. If a government signs communiqu&eacute;s promising "European strategic autonomy" while its EV is negative, the promise is empty. The money flows in the opposite direction from the rhetoric. EV measures the rate of change &mdash; how many percentage points EU_strict moves per year.</p>
+
+      <div class="analogy">
+        <strong>&#x1F321;&#xFE0F; Analogy &mdash; The Thermometer:</strong> EU_strict is the temperature. EV tells you if it's heating up or cooling down. A country at EU_strict = 60% with EV = &minus;0.02/yr will drop below 50% within five years. Even countries that look "European enough" today may not be tomorrow.
+      </div>
+
+      <div class="example">
+        <strong>&#x1F1EC;&#x1F1F7; Greece EV = +0.038/yr</strong> &mdash; The fastest EU-gain in the entire sample. From ~18% EU-Origin to ~56% in five years. This is what happens when a European country (France) shows up for another European country in a security crisis. Money follows credibility.<br><br>
+        <strong>&#x1F1EB;&#x1F1EE; Finland EV = &minus;0.046/yr</strong> &mdash; The fastest EU-loss. Finland dropped from ~50% EU-Origin to ~27%. One order &mdash; 64 F-35s at &euro;9.4bn &mdash; was enough to override decades of balanced procurement. A single generational platform choice reshaped the entire portfolio.<br><br>
+        <strong>&#x1F1E9;&#x1F1EA; Germany EV = &minus;0.018/yr</strong> &mdash; Perhaps the most consequential. Germany, the EU's largest economy, is <em>reducing</em> its EU-Origin share. The F-35 order, Chinook helicopters, and P-8A maritime patrol aircraft all point toward the US. When Germany moves, the EU average moves.
+      </div>
+
+      <div class="watch-for">
+        <strong>&#x26A0;&#xFE0F; The critical test:</strong> Watch EV after 2025. The ReArm Europe plan (&euro;800bn) and Trump 2.0's patron reliability shock create opposing pressures. If EV turns positive across multiple countries, Europe may genuinely be redirecting money. If it stays negative despite the rhetoric, the structural lock-in has already won.
+      </div>
+    </div>
+
+    <!-- DIVERGENCE INDEX -->
+    <div class="method-card">
+      <h4>&#x1F30D; Divergence Index (D<sub>EU</sub>)</h4>
+      <div class="subtitle">Are EU member states converging or pulling apart?</div>
+
+      <div class="formula">D<sub>EU</sub> = &sigma;(EU_strict) across all 27 member states</div>
+
+      <p>The only <strong>continent-level</strong> metric. While H, HV, EU_strict, and EV describe individual countries, D<sub>EU</sub> describes the bloc. It measures how similar or different the 27 member states are in their procurement patterns. Low D<sub>EU</sub> means countries buy similar proportions of European equipment (cohesive market). High D<sub>EU</sub> means countries are far apart (fragmented).</p>
+
+      <div class="analogy">
+        <strong>&#x1F3EB; Analogy &mdash; The Classroom:</strong> Imagine 27 students taking the same exam. D<sub>EU</sub> is the standard deviation of their scores. A low standard deviation means everyone scored similarly &mdash; the class is moving together. A high standard deviation means some students scored 93% and others scored 15%. That's not a class. That's two classes pretending to be one.
+      </div>
+
+      <div class="scale">
+        <span class="scale-item" style="background:rgba(34,197,94,0.15); color:#86efac;">~0.15 Converging</span>
+        <span class="scale-item" style="background:rgba(245,158,11,0.2); color:#fbbf24;">~0.22 Baseline (2020)</span>
+        <span class="scale-item" style="background:rgba(239,68,68,0.2); color:#fca5a5;">~0.26 Current (2025) &mdash; Fragmenting</span>
+      </div>
+
+      <div class="example">
+        The gap between &#x1F1EB;&#x1F1F7; France (93%) and &#x1F1F5;&#x1F1F1; Poland (15%) is <strong>78 percentage points</strong>. That is not a single defence market. It is two defence architectures sharing one political union. D<sub>EU</sub> rose from ~0.22 in 2020 to ~0.26 in 2025 &mdash; meaning the gap is <em>widening</em>, not narrowing.
+      </div>
+
+      <div class="plain-english">
+        <strong>&#x2705; Why this matters for EU policy:</strong> All EU-level defence initiatives (PESCO, EDF, EDIP) assume member states will converge on common platforms and procurement standards. D<sub>EU</sub> = 0.26 and rising says the opposite is happening. Countries are moving <em>apart</em> in their supplier preferences, even as they sign joint declarations promising to move together.
+      </div>
+
+      <div class="watch-for">
+        <strong>&#x26A0;&#xFE0F; The question:</strong> Can EU instruments (EDIP, EDF) reverse the divergence trend? D<sub>EU</sub> is the single number that will answer this question. If it starts declining after 2026, EU industrial policy is working. If it keeps rising, Europe is fragmenting faster than its institutions can integrate.
+      </div>
+    </div>
+
+    <!-- SOURCES -->
+    <div class="method-card">
+      <h4>&#x1F4DA; Sources & Verification</h4>
+      <div class="subtitle">All data can be independently verified. No subscription required.</div>
+
+      <p>Every number in this dashboard can be checked by anyone with an internet connection. We use open-source databases exclusively. Here is where to look:</p>
+
+      <div class="example" style="padding:0; border-left: none;">
+        <table style="font-size:13px;">
+          <tr><td style="padding:10px 12px; border-bottom:1px solid var(--border); width:120px;"><strong>SIPRI</strong></td><td style="padding:10px 12px; border-bottom:1px solid var(--border);">&#x1F517; <a href="https://armstransfers.sipri.org/" style="color:var(--accent-blue);">armstransfers.sipri.org</a><br>Select country as Recipient &rarr; set years 2020-2025 &rarr; search. Free, no registration. The primary source for all proportions (EU%, US%).</td></tr>
+          <tr><td style="padding:10px 12px; border-bottom:1px solid var(--border);"><strong>DSCA</strong></td><td style="padding:10px 12px; border-bottom:1px solid var(--border);">&#x1F517; <a href="https://www.dsca.mil/Press-Media/Major-Arms-Sales" style="color:var(--accent-blue);">dsca.mil</a><br>US Defense Security Cooperation Agency. Every US arms sale over $25M requires congressional notification. Exact dollar values, exact equipment lists. The single most transparent arms data in the world.</td></tr>
+          <tr><td style="padding:10px 12px; border-bottom:1px solid var(--border);"><strong>EDA</strong></td><td style="padding:10px 12px; border-bottom:1px solid var(--border);">&#x1F517; <a href="https://eda.europa.eu/publications-and-data" style="color:var(--accent-blue);">eda.europa.eu</a><br>European Defence Agency aggregate statistics. Useful for total EU spending levels, but less granular than SIPRI on supplier breakdowns.</td></tr>
+          <tr><td style="padding:10px 12px; border-bottom:1px solid var(--border);"><strong>NATO</strong></td><td style="padding:10px 12px; border-bottom:1px solid var(--border);">&#x1F517; <a href="https://www.nato.int/cps/en/natohq/topics_49198.htm" style="color:var(--accent-blue);">nato.int</a><br>Defence expenditure reports. % of GDP figures, total budgets. Good for spending levels, but not procurement direction.</td></tr>
+          <tr><td style="padding:10px 12px;"><strong>Kiel/Bruegel</strong></td><td style="padding:10px 12px;">Kiel Institute Military Procurement Tracker (actual &euro; contract values) + Bruegel US Foreign Military Sales Dataset. These complement SIPRI by providing real monetary values where available.</td></tr>
+        </table>
+      </div>
+
+      <div class="plain-english" style="margin-top: 20px;">
+        <strong>&#x2705; Transparency note:</strong> US arms sales are fully documented by law (DSCA congressional notifications). No equivalent mandatory disclosure exists for European intra-EU arms deals. This means US transfers are often <em>over-reported</em> relative to European ones. If anything, our EU-Origin Share estimates may be slightly conservative.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>Following the Money</strong> &mdash; Defence Procurement Hedging, Velocity, and Convergence Across the EU-27 (2020&ndash;2025)</p>
+    <p style="margin-top:8px;">&copy; 2026 Alexander Olivier von Stauffenberg</p>
+  </div>
+</footer>
+
+</div><!-- /methodology -->
+
+<script>
+// DATA
+const countries = [
+  {name:"France",flag:"\u{1F1EB}\u{1F1F7}",eu:93,us:4,h:0.22,hv:0.004,ev:0.006,conf:"HIGH",bloc:"A"},
+  {name:"Italy",flag:"\u{1F1EE}\u{1F1F9}",eu:72,us:15,h:0.50,hv:0.005,ev:0.004,conf:"HIGH",bloc:"A"},
+  {name:"Sweden",flag:"\u{1F1F8}\u{1F1EA}",eu:77,us:8,h:0.40,hv:0.008,ev:-0.008,conf:"HIGH",bloc:"A"},
+  {name:"Spain",flag:"\u{1F1EA}\u{1F1F8}",eu:75,us:10,h:0.45,hv:0.004,ev:0.003,conf:"MEDIUM",bloc:"A"},
+  {name:"Germany",flag:"\u{1F1E9}\u{1F1EA}",eu:63,us:30,h:0.60,hv:0.014,ev:-0.018,conf:"HIGH",bloc:"B"},
+  {name:"Hungary",flag:"\u{1F1ED}\u{1F1FA}",eu:55,us:18,h:0.58,hv:0.010,ev:0.005,conf:"MEDIUM",bloc:"A"},
+  {name:"Belgium",flag:"\u{1F1E7}\u{1F1EA}",eu:50,us:35,h:0.53,hv:0.005,ev:-0.010,conf:"MEDIUM",bloc:"B"},
+  {name:"Netherlands",flag:"\u{1F1F3}\u{1F1F1}",eu:47,us:38,h:0.52,hv:0.008,ev:-0.012,conf:"HIGH",bloc:"B"},
+  {name:"Greece",flag:"\u{1F1EC}\u{1F1F7}",eu:56,us:30,h:0.55,hv:0.025,ev:0.038,conf:"HIGH",bloc:"A"},
+  {name:"Croatia",flag:"\u{1F1ED}\u{1F1F7}",eu:60,us:15,h:0.47,hv:0.020,ev:0.030,conf:"MEDIUM",bloc:"A"},
+  {name:"Lithuania",flag:"\u{1F1F1}\u{1F1F9}",eu:50,us:30,h:0.55,hv:0.010,ev:-0.005,conf:"MEDIUM",bloc:"B"},
+  {name:"Denmark",flag:"\u{1F1E9}\u{1F1F0}",eu:40,us:42,h:0.50,hv:0.012,ev:-0.015,conf:"HIGH",bloc:"B"},
+  {name:"Czech Republic",flag:"\u{1F1E8}\u{1F1FF}",eu:35,us:45,h:0.60,hv:0.015,ev:-0.020,conf:"MEDIUM",bloc:"B"},
+  {name:"Estonia",flag:"\u{1F1EA}\u{1F1EA}",eu:30,us:40,h:0.69,hv:0.013,ev:-0.008,conf:"MEDIUM",bloc:"B"},
+  {name:"Portugal",flag:"\u{1F1F5}\u{1F1F9}",eu:45,us:30,h:0.55,hv:0.004,ev:0.002,conf:"MEDIUM",bloc:"A"},
+  {name:"Austria",flag:"\u{1F1E6}\u{1F1F9}",eu:70,us:12,h:0.50,hv:0.005,ev:0.003,conf:"MEDIUM",bloc:"A"},
+  {name:"Latvia",flag:"\u{1F1F1}\u{1F1FB}",eu:28,us:35,h:0.50,hv:0.008,ev:-0.010,conf:"MEDIUM",bloc:"B"},
+  {name:"Slovenia",flag:"\u{1F1F8}\u{1F1EE}",eu:55,us:25,h:0.50,hv:0.005,ev:0.002,conf:"MEDIUM",bloc:"A"},
+  {name:"Slovakia",flag:"\u{1F1F8}\u{1F1F0}",eu:28,us:45,h:0.45,hv:0.007,ev:-0.015,conf:"MEDIUM",bloc:"B"},
+  {name:"Finland",flag:"\u{1F1EB}\u{1F1EE}",eu:27,us:52,h:0.48,hv:-0.012,ev:-0.046,conf:"HIGH",bloc:"B"},
+  {name:"Poland",flag:"\u{1F1F5}\u{1F1F1}",eu:15,us:42,h:0.64,hv:0.031,ev:-0.026,conf:"HIGH",bloc:"B"},
+  {name:"Romania",flag:"\u{1F1F7}\u{1F1F4}",eu:22,us:55,h:0.42,hv:0.006,ev:-0.012,conf:"MEDIUM",bloc:"B"},
+  {name:"Bulgaria",flag:"\u{1F1E7}\u{1F1EC}",eu:18,us:50,h:0.35,hv:0.008,ev:-0.015,conf:"MEDIUM",bloc:"B"},
+  {name:"Ireland",flag:"\u{1F1EE}\u{1F1EA}",eu:50,us:20,h:0.50,hv:0.003,ev:0.002,conf:"LOW",bloc:"A"},
+  {name:"Cyprus",flag:"\u{1F1E8}\u{1F1FE}",eu:30,us:5,h:0.55,hv:0.005,ev:0.010,conf:"LOW",bloc:"A"},
+  {name:"Luxembourg",flag:"\u{1F1F1}\u{1F1FA}",eu:80,us:10,h:0.45,hv:0.003,ev:0.001,conf:"LOW",bloc:"A"},
+  {name:"Malta",flag:"\u{1F1F2}\u{1F1F9}",eu:0,us:0,h:0,hv:0,ev:0,conf:"N/A",bloc:"\u2014"}
+];
+
+const f35Data = [
+  {country:"Italy",flag:"\u{1F1EE}\u{1F1F9}",aircraft:"~90",value:"\u20AC13-15bn",before:75,after:72,impact:-3,period:"2015-2055",status:"Delivering"},
+  {country:"Netherlands",flag:"\u{1F1F3}\u{1F1F1}",aircraft:"52",value:"\u20AC6-7bn",before:55,after:47,impact:-8,period:"2019-2059",status:"Delivering"},
+  {country:"Denmark",flag:"\u{1F1E9}\u{1F1F0}",aircraft:"27",value:"\u20AC3-4bn",before:50,after:40,impact:-10,period:"2023-2063",status:"Delivering"},
+  {country:"Belgium",flag:"\u{1F1E7}\u{1F1EA}",aircraft:"34",value:"\u20AC4bn",before:58,after:50,impact:-8,period:"2025-2065",status:"From 2025"},
+  {country:"Poland",flag:"\u{1F1F5}\u{1F1F1}",aircraft:"32",value:"\u20AC5-6bn",before:20,after:15,impact:-5,period:"2026-2066",status:"From 2026"},
+  {country:"Finland",flag:"\u{1F1EB}\u{1F1EE}",aircraft:"64",value:"\u20AC9.4bn",before:50,after:27,impact:-23,period:"2026-2066",status:"From 2026"},
+  {country:"Germany",flag:"\u{1F1E9}\u{1F1EA}",aircraft:"35",value:"\u20AC8-10bn",before:73,after:63,impact:-10,period:"2027-2067",status:"From 2027"},
+  {country:"Czech Rep.",flag:"\u{1F1E8}\u{1F1FF}",aircraft:"24",value:"\u20AC5-6bn",before:42,after:35,impact:-7,period:"2028-2068",status:"Pending"},
+  {country:"Romania",flag:"\u{1F1F7}\u{1F1F4}",aircraft:"TBD",value:"\u20AC6-8bn",before:28,after:22,impact:-6,period:"TBD",status:"LOA filed"},
+  {country:"Greece",flag:"\u{1F1EC}\u{1F1F7}",aircraft:"TBD",value:"TBD",before:56,after:46,impact:-10,period:"TBD",status:"Evaluating"},
+  {country:"Spain",flag:"\u{1F1EA}\u{1F1F8}",aircraft:"TBD",value:"TBD",before:75,after:65,impact:-10,period:"TBD",status:"Early interest"}
+];
+
+const timelineData = [
+  {date:"2020",title:"France Deploys Warships for Greece",desc:"France sent its navy to the Eastern Mediterranean to support Greek sovereignty against Turkish maritime claims. The EU\u2019s institutional response was slow. France did something different: it showed up.",impact:"Greece signed ~\u20AC6-7bn in French contracts. EU_strict surged from ~18% to ~56%. EV = +0.038/yr (highest in sample)."},
+  {date:"February 2022",title:"Russia Invades Ukraine",desc:"The event that should have catalysed European defence autonomy initially deepened dependence on non-EU suppliers. Urgency favours the supplier with inventory \u2014 and that supplier is American.",impact:"Spending surged +60%. No change in EU-Origin direction. D_EU rose. Poland ordered Korean tanks in months; EU manufacturers quoted 3-5 years."},
+  {date:"October 2023",title:"Israel-Gaza Conflict",desc:"US ammunition shipments to Israel competed with supplies to Ukraine, strengthening the case for EU ammunition self-sufficiency.",impact:"ASAP programme launched (\u20AC500mn). Rheinmetall and other EU ammunition makers expanding. EU_strict may rise in ammunition subcategory."},
+  {date:"January 2025",title:"Trump 2.0 Inaugurated",desc:"The patron reliability shock that the Ukraine threat shock was not. When your protector questions its own commitment, the case for European alternatives becomes institutional.",impact:"ReArm Europe launched (\u20AC800bn plan). First EU joint borrowing for defence. Direction of EU_strict may change \u2014 if legislated."},
+  {date:"January 2025",title:"Greenland Sovereignty Threat",desc:"A NATO patron state threatened the sovereignty of a NATO ally. When your protector becomes your threat, the case for alternatives becomes existential.",impact:"Denmark reassessing defence posture. EV trajectory to watch \u2014 potential positive shift toward EU suppliers."}
+];
+
+// RENDER SCORECARD
+function renderScorecard() {
+  const sorted = [...countries].sort((a,b) => b.eu - a.eu);
+  const tbody = document.getElementById('scorecard-body');
+  tbody.innerHTML = sorted.map((c,i) => {
+    const evStr = c.ev >= 0 ? `<span class="up">+${c.ev.toFixed(3)}</span>` : `<span class="down">${c.ev.toFixed(3)}</span>`;
+    const confClass = c.conf === 'HIGH' ? 'badge-high' : c.conf === 'MEDIUM' ? 'badge-medium' : 'badge-low';
+    const blocBadge = c.bloc === 'A' ? '<span class="badge badge-eu">Europe A</span>' : c.bloc === 'B' ? '<span class="badge badge-us">Europe B</span>' : '<span style="color:var(--text-dim)">N/A</span>';
+    const euDisplay = c.name === 'Malta' ? 'N/A' : `<strong>${c.eu}%</strong>`;
+    return `<tr>
+      <td>${i+1}</td>
+      <td><span class="flag">${c.flag}</span> ${c.name}</td>
+      <td>${euDisplay}</td>
+      <td style="min-width:160px;">
+        <div class="compare-bar-wrapper">
+          <div class="compare-bar-label"><span style="color:#6b9fff">EU ${c.eu}%</span><span style="color:#fca5a5">US ${c.us}%</span></div>
+          <div class="compare-bar-track">
+            <div class="compare-bar-fill" style="width:${c.eu}%; background:#003399;"></div>
+            <div class="compare-bar-fill" style="width:${c.us}%; background:#b91c1c;"></div>
+            <div class="compare-bar-fill" style="width:${100-c.eu-c.us}%; background:#334155;"></div>
+          </div>
+        </div>
+      </td>
+      <td>${c.us}%</td>
+      <td>${c.h.toFixed(2)}</td>
+      <td>${evStr}</td>
+      <td><span class="badge ${confClass}">${c.conf}</span></td>
+      <td>${blocBadge}</td>
+    </tr>`;
+  }).join('');
+}
+
+// RENDER F-35 GRID
+function renderF35() {
+  const grid = document.getElementById('f35-grid');
+  grid.innerHTML = f35Data.map(f => {
+    const impactAbs = Math.abs(f.impact);
+    return `<div class="f35-card">
+      <div class="country">${f.flag} ${f.country}</div>
+      <div class="detail"><strong>${f.aircraft}</strong> aircraft &mdash; ${f.value}</div>
+      <div class="detail">EU_strict: ${f.before}% &rarr; ${f.after}% <span class="down">(${f.impact}pp)</span></div>
+      <div class="detail">Lock-in: ${f.period}</div>
+      <div class="detail" style="color:var(--text-dim)">${f.status}</div>
+      <div class="impact-bar">
+        <div class="compare-bar-track" style="margin-top:8px;">
+          <div class="compare-bar-fill" style="width:${f.after}%; background:#003399;"></div>
+          <div class="compare-bar-fill" style="width:${impactAbs}%; background:rgba(239,68,68,0.5);"></div>
+          <div class="compare-bar-fill" style="width:${100-f.after-impactAbs}%; background:#334155;"></div>
+        </div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">Blue = EU-origin remaining | Red = F-35 impact</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// RENDER TIMELINE
+function renderTimeline() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = timelineData.map(t => `
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="date">${t.date}</div>
+      <h4>${t.title}</h4>
+      <p>${t.desc}</p>
+      <div class="impact">${t.impact}</div>
+    </div>
+  `).join('');
+}
+
+// TABLE SORTING
+let sortDir = {};
+function sortTable(colIdx) {
+  const rows = [...countries];
+  const key = colIdx;
+  sortDir[key] = !sortDir[key];
+  const dir = sortDir[key] ? 1 : -1;
+  const getVal = (c) => {
+    switch(colIdx) {
+      case 0: return countries.indexOf(c);
+      case 1: return c.name;
+      case 2: return c.eu;
+      case 4: return c.us;
+      case 5: return c.h;
+      case 6: return c.ev;
+      default: return 0;
+    }
+  };
+  rows.sort((a,b) => {
+    const va = getVal(a), vb = getVal(b);
+    if (typeof va === 'string') return dir * va.localeCompare(vb);
+    return dir * (va - vb);
+  });
+  const tbody = document.getElementById('scorecard-body');
+  tbody.innerHTML = rows.map((c,i) => {
+    const evStr = c.ev >= 0 ? `<span class="up">+${c.ev.toFixed(3)}</span>` : `<span class="down">${c.ev.toFixed(3)}</span>`;
+    const confClass = c.conf === 'HIGH' ? 'badge-high' : c.conf === 'MEDIUM' ? 'badge-medium' : 'badge-low';
+    const blocBadge = c.bloc === 'A' ? '<span class="badge badge-eu">Europe A</span>' : c.bloc === 'B' ? '<span class="badge badge-us">Europe B</span>' : '<span style="color:var(--text-dim)">N/A</span>';
+    const euDisplay = c.name === 'Malta' ? 'N/A' : `<strong>${c.eu}%</strong>`;
+    return `<tr>
+      <td>${i+1}</td>
+      <td><span class="flag">${c.flag}</span> ${c.name}</td>
+      <td>${euDisplay}</td>
+      <td style="min-width:160px;">
+        <div class="compare-bar-wrapper">
+          <div class="compare-bar-label"><span style="color:#6b9fff">EU ${c.eu}%</span><span style="color:#fca5a5">US ${c.us}%</span></div>
+          <div class="compare-bar-track">
+            <div class="compare-bar-fill" style="width:${c.eu}%; background:#003399;"></div>
+            <div class="compare-bar-fill" style="width:${c.us}%; background:#b91c1c;"></div>
+            <div class="compare-bar-fill" style="width:${100-c.eu-c.us}%; background:#334155;"></div>
+          </div>
+        </div>
+      </td>
+      <td>${c.us}%</td>
+      <td>${c.h.toFixed(2)}</td>
+      <td>${evStr}</td>
+      <td><span class="badge ${confClass}">${c.conf}</span></td>
+      <td>${blocBadge}</td>
+    </tr>`;
+  }).join('');
+}
+
+// PAGE NAVIGATION
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('nav-' + page).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// INIT
+renderScorecard();
+renderF35();
+renderTimeline();
+</script>
+</body>
+</html>
